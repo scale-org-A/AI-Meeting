@@ -1,0 +1,389 @@
+# 🤖 AI Meeting Intelligence Assistant
+
+A **production-ready full-stack AI system** that records or uploads meetings, converts speech to text, extracts insights using AI, and provides powerful analytics across historical meetings.
+
+The platform helps teams **automatically summarize meetings, track decisions, extract action items, and analyze productivity**.
+
+---
+
+# 🚀 Features
+
+### 🎤 Meeting Processing
+
+* Upload meeting **audio/video recordings**
+* Automatic **speech-to-text transcription**
+* AI-generated **meeting summaries**
+
+### 🧠 AI Insights
+
+* Key point extraction
+* Decision detection
+* Action item extraction
+  *(task, assignee, deadline, status)*
+
+### 📊 Productivity Analytics
+
+* Meeting productivity score
+* Time distribution analytics
+* Interactive charts and insights
+
+### 🔍 Smart Meeting Search
+
+* Search across historical meetings
+* Keyword-based context matching
+* Instant retrieval of summaries
+
+### 💬 AI Meeting Chatbot
+
+Ask questions about any meeting:
+
+Example:
+
+> “What decisions were made in yesterday’s meeting?”
+
+The chatbot answers using **meeting transcript context**.
+
+### ⚡ Real-Time Features
+
+* Live transcript updates
+* Incremental AI summary generation
+* Real-time meeting insights
+
+### 🌍 Multilingual Support
+
+* Source language detection
+* Target language translation
+* AI summary translation
+
+### 🔊 Voice Narration
+
+Generate **AI voice narration** of meeting summaries.
+
+---
+
+# 🧱 Tech Stack
+
+### Frontend
+
+* React
+* Tailwind CSS
+* Framer Motion
+* Recharts
+* Vite
+
+### Backend
+
+* Java (Spring Boot REST API)
+
+### AI Service
+
+* Python (FastAPI)
+* OpenAI Whisper
+* Google Gemini
+
+### Database
+
+* MySQL
+
+### Real-Time Communication
+
+* WebSocket (STOMP / SockJS)
+
+### DevOps
+
+* Docker
+* Docker Compose
+
+---
+
+# 📁 Project Structure
+
+```
+.
+|-- frontend/
+|   |-- src/
+|   |   |-- components/
+|   |   |-- hooks/
+|   |   |-- pages/
+|   |   |-- services/
+|   |   |-- App.jsx
+|   |   `-- main.jsx
+|   |-- package.json
+|   |-- tailwind.config.js
+|   `-- vite.config.js
+|
+|-- backend-java/
+|   |-- src/main/java/com/meetingai/
+|   |   |-- controller/
+|   |   |-- service/
+|   |   |-- repository/
+|   |   |-- entity/
+|   |   |-- dto/
+|   |   `-- config/
+|   |
+|   |-- src/main/resources/application.yml
+|   `-- pom.xml
+|
+|-- backend-python/
+|   |-- app/
+|   |   |-- models/
+|   |   |-- routers/
+|   |   `-- services/
+|   |-- requirements.txt
+|   `-- Dockerfile
+|
+|-- database/
+|   |-- schema.sql
+|   `-- seed.sql
+|
+`-- docker-compose.yml
+```
+
+---
+
+# 🗄 Database Design
+
+Tables used in the system:
+
+* `users`
+* `meetings`
+* `transcripts`
+* `action_items`
+* `decisions`
+* `analytics`
+
+Meeting record fields include:
+
+* meeting_id
+* title
+* date
+* participants
+* audio_file
+* summary
+* productivity_score
+
+Each meeting links to transcripts, decisions, tasks, and analytics.
+
+---
+
+# 🔗 API Endpoints
+
+### Java Backend Base URL
+
+```
+http://localhost:8080/api
+```
+
+Endpoints:
+
+| Method | Endpoint                      | Description             |
+| ------ | ----------------------------- | ----------------------- |
+| POST   | /meetings/upload              | Upload meeting metadata |
+| POST   | /meetings/upload-media        | Upload audio/video file |
+| GET    | /meetings                     | List meetings           |
+| GET    | /meetings/{meetingId}         | Meeting details         |
+| GET    | /meetings/search?q=           | Smart search            |
+| GET    | /meetings/{meetingId}/catchup | Late joiner summary     |
+| POST   | /meetings/{meetingId}/chat    | Meeting chatbot         |
+| POST   | /meetings/live-summary        | Live meeting summary    |
+| POST   | /meetings/voice-over          | AI voice narration      |
+| GET    | /meetings/dashboard/analytics | Dashboard insights      |
+
+---
+
+# 🧠 Python AI Service
+
+Base URL
+
+```
+http://localhost:8000/api/ai
+```
+
+Endpoints:
+
+```
+POST /process
+POST /chat
+POST /live-summary
+POST /voice-over
+GET /health
+```
+
+---
+
+# ⚙️ Local Setup (Without Docker)
+
+## 1️⃣ Setup MySQL
+
+Create database tables:
+
+```
+mysql -u root -p < database/schema.sql
+mysql -u root -p < database/seed.sql
+```
+
+---
+
+## 2️⃣ Run Python AI Service
+
+```
+cd backend-python
+
+python -m venv .venv
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+
+copy .env.example .env
+```
+
+Add your API keys:
+
+```
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+```
+
+Run the service:
+
+```
+uvicorn app.main:app --reload --port 8000
+```
+
+---
+
+## 3️⃣ Run Java Backend
+
+```
+cd backend-java
+mvn spring-boot:run
+```
+
+Update database credentials in:
+
+```
+backend-java/src/main/resources/application.yml
+```
+
+---
+
+## 4️⃣ Run Frontend
+
+```
+cd frontend
+
+npm install
+copy .env.example .env
+
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:5173
+```
+
+---
+
+# 🐳 Docker Setup
+
+Run everything using Docker:
+
+```
+docker compose up --build
+```
+
+Services:
+
+| Service   | URL                   |
+| --------- | --------------------- |
+| Frontend  | http://localhost:5173 |
+| Java API  | http://localhost:8080 |
+| Python AI | http://localhost:8000 |
+| MySQL     | localhost:3306        |
+
+---
+
+# 🔄 System Workflow
+
+1️⃣ User uploads meeting metadata and audio/video.
+
+2️⃣ Java backend forwards request to **Python AI service**.
+
+3️⃣ AI service performs:
+
+* transcription
+* summarization
+* insights extraction
+
+4️⃣ Results are stored in **MySQL database**.
+
+5️⃣ Frontend displays:
+
+* transcripts
+* summaries
+* decisions
+* action items
+* analytics charts.
+
+---
+
+# 🔍 Example Search
+
+Search Query:
+
+```
+database discussion
+```
+
+Result:
+
+Meetings containing **database-related discussions** in transcripts or summaries are returned.
+
+---
+
+# 🧪 Testing
+
+Run Java integration tests:
+
+```
+cd backend-java
+mvn test
+```
+
+---
+
+# 🔒 Production Improvements
+
+Future enhancements:
+
+* User authentication (JWT)
+* Role-based access control
+* Cloud storage for audio files (S3 / GCS)
+* Queue workers for large recordings
+* Observability and logging
+* Scalable microservices deployment
+
+---
+
+# 👨‍💻 Author
+
+Developed as a **Full-Stack AI Meeting Intelligence Platform** combining:
+
+* AI
+* Speech Processing
+* Real-time analytics
+* Modern web technologies
+
+---
+
+# ⭐ Support
+
+If you like this project:
+
+⭐ Star the repository
+🍴 Fork it
+🚀 Build amazing AI tools
+
+---
